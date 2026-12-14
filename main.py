@@ -16,8 +16,8 @@ def solve(data):
                 nx,ny=x+dx,y+dy
                 if 0<=nx<r and 0<=ny<c and d[nx][ny]<0 and g[nx][ny]!='#':
                     d[nx][ny]=d[x][y]+1;q.append((nx,ny))
-        res.append(str(d[e[0]][e[1]]))  # BFS distance, -1 if unreachable
-    return '\n'.join(res)
+        res.append(str(d[e[0]][e[1]]))  # BFS shortest distance, -1 when unreachable
+    return '\n'.join(res)  # one answer per maze
 if os.path.isdir('/input') and os.listdir('/input'):
     os.makedirs('/output',exist_ok=True)
     for f in os.listdir('/input'):
